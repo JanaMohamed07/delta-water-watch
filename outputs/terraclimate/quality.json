@@ -1,0 +1,39 @@
+{
+  "input_rows": 566100,
+  "invalid_key_rows": 0,
+  "duplicate_rows": 0,
+  "invalid_values": {
+    "tmax_c": 0,
+    "tmin_c": 0,
+    "ppt_mm": 0,
+    "aet_mm": 0,
+    "pet_mm": 0,
+    "soil_mm": 0,
+    "def_mm": 0,
+    "vpd_kpa": 0
+  },
+  "inconsistent_temperature_rows": 0,
+  "missing_before_fill": {
+    "tmax_c": 0,
+    "tmin_c": 0,
+    "ppt_mm": 0,
+    "aet_mm": 0,
+    "pet_mm": 0,
+    "soil_mm": 0,
+    "def_mm": 0,
+    "vpd_kpa": 0
+  },
+  "max_abs_def_minus_pet_minus_aet_mm": 0.1,
+  "output_rows": 566100,
+  "calendar_rows_inserted": 0,
+  "missing_after_fill": {
+    "tmax_c": 0,
+    "tmin_c": 0,
+    "ppt_mm": 0,
+    "aet_mm": 0,
+    "pet_mm": 0,
+    "soil_mm": 0,
+    "def_mm": 0,
+    "vpd_kpa": 0
+  }
+}

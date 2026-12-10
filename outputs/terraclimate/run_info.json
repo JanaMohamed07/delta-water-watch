@@ -1,0 +1,16 @@
+{
+  "spark_version": "4.2.0",
+  "execution_mode": "Databricks serverless",
+  "cloud_run_id": "20261210T114409684427Z",
+  "rows": 566100,
+  "sites": 3145,
+  "date_min": "2010-01-01",
+  "date_max": "2024-12-01",
+  "raw_input_mb": 41.166406,
+  "parquet_mb": 9.106089,
+  "seconds": {
+    "ingest_and_clean": 17.8,
+    "features_and_parquet": 4.9,
+    "train_and_evaluate": 78.8
+  }
+}

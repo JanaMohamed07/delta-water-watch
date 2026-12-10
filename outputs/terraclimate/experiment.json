@@ -1,0 +1,45 @@
+{
+  "train_rows": 367965,
+  "validation_rows": 78625,
+  "test_rows": 81770,
+  "validation_start": "2020-10-01",
+  "test_start": "2022-11-01",
+  "test_end": "2024-12-01",
+  "selected_max_depth": 4,
+  "selected_mode": "level",
+  "max_iter": 20,
+  "validation_MAE": 8.75547114173898,
+  "validation_candidates": [
+    {
+      "mode": "level",
+      "depth": 4,
+      "MAE": 8.75547114173898
+    },
+    {
+      "mode": "residual",
+      "depth": 4,
+      "MAE": 9.045731291466447
+    }
+  ],
+  "seed": 42,
+  "features": [
+    "tmax_c",
+    "tmin_c",
+    "ppt_mm",
+    "aet_mm",
+    "pet_mm",
+    "soil_mm",
+    "def_mm",
+    "vpd_kpa",
+    "lat",
+    "lon",
+    "sin_month",
+    "cos_month",
+    "def_lag1",
+    "def_mean3",
+    "ppt_sum3",
+    "def_lag11"
+  ],
+  "target": "def_mm at month t+1 (mm/month)",
+  "engine": "Spark MLlib GBTRegressor"
+}
