@@ -1,0 +1,39 @@
+{
+  "train_rows": 53658,
+  "validation_rows": 11502,
+  "test_rows": 11502,
+  "validation_start": "2015-07-04",
+  "test_start": "2020-10-02",
+  "test_end": "2025-12-31",
+  "selected_max_leaf_nodes": 15,
+  "validation_MAE": 0.32137721362629973,
+  "validation_candidates": [
+    {
+      "leaves": 7,
+      "MAE": 0.3229352412290281
+    },
+    {
+      "leaves": 15,
+      "MAE": 0.32137721362629973
+    }
+  ],
+  "seed": 42,
+  "features": [
+    "T2M",
+    "T2M_MAX",
+    "T2M_MIN",
+    "PRECTOTCORR",
+    "RH2M",
+    "WS2M",
+    "lat",
+    "lon",
+    "sin_doy",
+    "cos_doy",
+    "et0_mm",
+    "et0_lag1",
+    "et0_mean7",
+    "rain_sum7"
+  ],
+  "python": "3.12.16",
+  "evaluation": "Rolling one-day-ahead: observed weather through t predicts ET0 at t+1. Model weights fixed throughout test."
+}

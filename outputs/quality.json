@@ -1,0 +1,34 @@
+{
+  "input_rows": 76704,
+  "invalid_key_rows": 0,
+  "duplicate_rows": 0,
+  "invalid_values": {
+    "T2M": 0,
+    "T2M_MIN": 0,
+    "T2M_MAX": 0,
+    "PRECTOTCORR": 0,
+    "RH2M": 0,
+    "WS2M": 0,
+    "lat": 0,
+    "lon": 0
+  },
+  "inconsistent_temperature_rows": 0,
+  "missing_before_fill": {
+    "T2M": 0,
+    "T2M_MAX": 0,
+    "T2M_MIN": 0,
+    "PRECTOTCORR": 0,
+    "RH2M": 0,
+    "WS2M": 0
+  },
+  "calendar_rows_inserted": 0,
+  "output_rows": 76704,
+  "missing_after_fill": {
+    "T2M": 0,
+    "T2M_MAX": 0,
+    "T2M_MIN": 0,
+    "PRECTOTCORR": 0,
+    "RH2M": 0,
+    "WS2M": 0
+  }
+}
