@@ -1,0 +1,80 @@
+name: Restore original NASA dashboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restore-nasa-main
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dashboard and model dependencies
+        run: |
+          cat > requirements.txt <<'EOF'
+          pandas==2.2.3
+          numpy==2.3.5
+          scipy==1.17.0
+          scikit-learn==1.8.0
+          joblib==1.5.3
+          threadpoolctl==3.6.0
+          streamlit>=1.50,<2
+          plotly>=5.24,<7
+          requests>=2.32,<3
+          EOF
+          python -m pip install -r requirements.txt --timeout 120 --retries 5
+          python -m pip check
+      - name: Generate original NASA POWER results
+        run: python pipeline.py --start 19910101 --end 20251231
+      - name: Verify dashboard inputs and saved model
+        run: |
+          python - <<'PY'
+          import json
+          import numpy as np
+          import pandas as pd
+          from pipeline import DATA, OUT, FEATURES, SITES, load_model
+          required = [DATA / 'weather.csv'] + [OUT / x for x in (
+              'metrics.csv', 'metrics_by_site.csv', 'predictions.csv',
+              'latest_forecast.csv', 'experiment.json', 'quality.json',
+              'results_summary.md', 'model.joblib')]
+          for path in required:
+              assert path.is_file() and path.stat().st_size > 0, path
+              assert path.stat().st_size < 100 * 1024 * 1024, path
+          weather = pd.read_csv(DATA / 'weather.csv', parse_dates=['date', 'target_date'])
+          assert set(weather.site.unique()) == set(SITES)
+          latest = pd.read_csv(OUT / 'latest_forecast.csv')
+          assert set(latest.site) == set(SITES)
+          predictions = load_model().predict(latest[FEATURES])
+          assert np.isfinite(predictions).all()
+          assert np.allclose(predictions.clip(0), latest.forecast_et0_mm)
+          scores = pd.read_csv(OUT / 'metrics.csv')
+          assert np.isfinite(scores[['MAE', 'MSE', 'RMSE']]).all().all()
+          print('Verified NASA rows:', len(weather))
+          print('NASA model and dashboard files verified.')
+          PY
+      - name: Publish NASA results without replacing TerraClimate
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- requirements.txt data/weather.csv outputs/metrics.csv outputs/metrics_by_site.csv outputs/predictions.csv outputs/latest_forecast.csv outputs/experiment.json outputs/quality.json outputs/results_summary.md outputs/model.joblib
+          if git diff --cached --quiet; then
+            echo 'No changes to publish.'
+          else
+            git commit -m 'Restore original NASA POWER dashboard results'
+            git push origin HEAD:main
+          fi
